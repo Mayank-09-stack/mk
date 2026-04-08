@@ -1,0 +1,1419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MK Mobile Accessories</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <style>
+    /* ─── CSS Variables ─────────────────────────────────────────── */
+    :root {
+      --bg: #0a0a0a;
+      --surface: #111111;
+      --card: #161616;
+      --accent: #ff3c00;
+      --accent2: #ffb700;
+      --text: #f0ece4;
+      --muted: #5a5a5a;
+      --border: #222222;
+      --glow: rgba(255,60,0,0.35);
+      --font-display: 'Bebas Neue', sans-serif;
+      --font-body: 'DM Sans', sans-serif;
+      --font-mono: 'Space Mono', monospace;
+    }
+
+    /* ─── Reset ─────────────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-body);
+      overflow-x: hidden;
+      cursor: none;
+    }
+
+    /* ─── Custom Cursor ─────────────────────────────────────────── */
+    #cursor {
+      width: 12px; height: 12px;
+      background: var(--accent);
+      border-radius: 50%;
+      position: fixed; top: 0; left: 0;
+      pointer-events: none;
+      z-index: 9999;
+      transform: translate(-50%,-50%);
+      transition: transform 0.08s, width 0.2s, height 0.2s, background 0.2s;
+    }
+    #cursor-ring {
+      width: 36px; height: 36px;
+      border: 1.5px solid var(--accent);
+      border-radius: 50%;
+      position: fixed; top: 0; left: 0;
+      pointer-events: none;
+      z-index: 9998;
+      transform: translate(-50%,-50%);
+      transition: transform 0.18s cubic-bezier(.25,.46,.45,.94), opacity 0.2s;
+      opacity: 0.5;
+    }
+    body:hover #cursor-ring { opacity: 1; }
+
+    /* ─── Noise Overlay ─────────────────────────────────────────── */
+    body::before {
+      content: '';
+      position: fixed; inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+      opacity: 0.025;
+      pointer-events: none;
+      z-index: 1000;
+    }
+
+    /* ─── NAV ────────────────────────────────────────────────────── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0;
+      z-index: 500;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.2rem 3rem;
+      background: rgba(10,10,10,0.85);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border);
+      transition: padding 0.3s;
+    }
+    nav.scrolled { padding: 0.7rem 3rem; }
+    .nav-logo {
+      font-family: var(--font-display);
+      font-size: 1.9rem;
+      letter-spacing: 3px;
+      color: var(--text);
+      text-decoration: none;
+    }
+    .nav-logo span { color: var(--accent); }
+    .nav-links { display: flex; gap: 2.2rem; list-style: none; }
+    .nav-links a {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.2s;
+      position: relative;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute; bottom: -4px; left: 0; right: 0;
+      height: 1px; background: var(--accent);
+      transform: scaleX(0); transition: transform 0.2s;
+    }
+    .nav-links a:hover { color: var(--text); }
+    .nav-links a:hover::after { transform: scaleX(1); }
+    .nav-cart {
+      display: flex; align-items: center; gap: 0.5rem;
+      background: var(--accent);
+      color: #fff; border: none;
+      font-family: var(--font-mono); font-size: 0.7rem;
+      letter-spacing: 2px; text-transform: uppercase;
+      padding: 0.55rem 1.2rem;
+      cursor: none;
+      transition: background 0.2s, transform 0.1s;
+    }
+    .nav-cart:hover { background: #d43000; transform: scale(1.04); }
+    .cart-count {
+      background: var(--bg); color: var(--accent);
+      width: 18px; height: 18px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.65rem; font-weight: 700;
+    }
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: none; background: none; border: none; }
+    .hamburger span { width: 28px; height: 2px; background: var(--text); display: block; transition: all 0.3s; }
+
+    /* ─── HERO ───────────────────────────────────────────────────── */
+    #hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      padding: 8rem 3rem 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse 60% 70% at 80% 50%, rgba(255,60,0,0.08) 0%, transparent 70%),
+                  radial-gradient(ellipse 40% 40% at 20% 80%, rgba(255,183,0,0.05) 0%, transparent 60%);
+    }
+    .hero-grid {
+      position: absolute; inset: 0;
+      background-image: linear-gradient(var(--border) 1px, transparent 1px),
+                        linear-gradient(90deg, var(--border) 1px, transparent 1px);
+      background-size: 60px 60px;
+      opacity: 0.3;
+    }
+    .hero-content { position: relative; z-index: 2; }
+    .hero-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1.5rem;
+      opacity: 0;
+      animation: fadeUp 0.8s 0.2s forwards;
+    }
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(4rem, 8vw, 8rem);
+      line-height: 0.92;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      opacity: 0;
+      animation: fadeUp 0.8s 0.4s forwards;
+    }
+    .hero-title em { color: var(--accent); font-style: normal; display: block; }
+    .hero-sub {
+      margin-top: 1.8rem;
+      font-size: 1rem;
+      color: var(--muted);
+      line-height: 1.7;
+      max-width: 420px;
+      opacity: 0;
+      animation: fadeUp 0.8s 0.6s forwards;
+    }
+    .hero-actions {
+      margin-top: 2.8rem;
+      display: flex; gap: 1rem; flex-wrap: wrap;
+      opacity: 0;
+      animation: fadeUp 0.8s 0.8s forwards;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 1rem 2.4rem;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      cursor: none;
+      transition: background 0.2s, transform 0.1s, box-shadow 0.2s;
+      text-decoration: none; display: inline-block;
+    }
+    .btn-primary:hover { background: #d43000; transform: translateY(-2px); box-shadow: 0 8px 30px var(--glow); }
+    .btn-outline {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 1rem 2.4rem;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      cursor: none;
+      transition: border-color 0.2s, color 0.2s;
+      text-decoration: none; display: inline-block;
+    }
+    .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+    .hero-visual {
+      position: relative; z-index: 2;
+      display: flex; justify-content: center; align-items: center;
+    }
+    .phone-mockup {
+      width: 260px; height: 520px;
+      background: var(--card);
+      border-radius: 36px;
+      border: 2px solid var(--border);
+      position: relative;
+      box-shadow: 0 40px 100px rgba(0,0,0,0.6), 0 0 0 1px #222, inset 0 1px 0 rgba(255,255,255,0.06);
+      animation: float 4s ease-in-out infinite;
+    }
+    .phone-mockup::before {
+      content: '';
+      position: absolute; top: 16px; left: 50%; transform: translateX(-50%);
+      width: 80px; height: 28px;
+      background: #000;
+      border-radius: 20px;
+      z-index: 2;
+    }
+    .phone-screen {
+      position: absolute; inset: 10px;
+      border-radius: 28px;
+      background: linear-gradient(135deg, #1a1a1a 0%, #0d0d0d 100%);
+      overflow: hidden;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 0.8rem;
+    }
+    .phone-screen-icon { font-size: 3.5rem; }
+    .phone-screen-label {
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      letter-spacing: 3px;
+      color: var(--accent);
+    }
+    .phone-accessories {
+      position: absolute;
+    }
+    .acc-chip {
+      position: absolute;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 0.5rem 0.9rem;
+      border-radius: 40px;
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      letter-spacing: 1px;
+      white-space: nowrap;
+      display: flex; align-items: center; gap: 0.4rem;
+    }
+    .acc-chip .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+    .chip1 { top: 60px; right: -110px; animation: float 3.5s 0.5s ease-in-out infinite; }
+    .chip2 { bottom: 130px; right: -130px; animation: float 4.5s 1s ease-in-out infinite; }
+    .chip3 { bottom: 80px; left: -120px; animation: float 3.8s 0.3s ease-in-out infinite; }
+    .chip4 { top: 120px; left: -130px; animation: float 4.2s 0.8s ease-in-out infinite; }
+
+    /* ─── TICKER ─────────────────────────────────────────────────── */
+    .ticker-wrap {
+      background: var(--accent);
+      padding: 0.65rem 0;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+    .ticker-inner {
+      display: inline-flex;
+      animation: ticker 18s linear infinite;
+    }
+    .ticker-item {
+      font-family: var(--font-display);
+      font-size: 1rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: #fff;
+      padding: 0 2rem;
+    }
+    .ticker-sep { color: rgba(255,255,255,0.4); margin: 0 0.5rem; }
+
+    /* ─── CATEGORIES ─────────────────────────────────────────────── */
+    #categories {
+      padding: 6rem 3rem;
+    }
+    .section-header {
+      display: flex; align-items: flex-end; justify-content: space-between;
+      margin-bottom: 3rem;
+    }
+    .section-label {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.5rem;
+    }
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      letter-spacing: 2px;
+      line-height: 1;
+    }
+    .view-all {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--accent);
+      text-decoration: none;
+      border-bottom: 1px solid var(--accent);
+      padding-bottom: 2px;
+      cursor: none;
+    }
+    .cat-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1px;
+      background: var(--border);
+    }
+    .cat-card {
+      background: var(--card);
+      padding: 2.5rem 2rem;
+      cursor: none;
+      transition: background 0.2s;
+      position: relative;
+      overflow: hidden;
+      text-align: center;
+    }
+    .cat-card::after {
+      content: '';
+      position: absolute; bottom: 0; left: 0; right: 0;
+      height: 3px;
+      background: var(--accent);
+      transform: scaleX(0);
+      transition: transform 0.3s;
+    }
+    .cat-card:hover { background: #1a1a1a; }
+    .cat-card:hover::after { transform: scaleX(1); }
+    .cat-icon { font-size: 3rem; margin-bottom: 1.2rem; display: block; }
+    .cat-name {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      letter-spacing: 2px;
+      margin-bottom: 0.4rem;
+    }
+    .cat-count {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      color: var(--muted);
+      letter-spacing: 2px;
+    }
+
+    /* ─── PRODUCTS ───────────────────────────────────────────────── */
+    #products {
+      padding: 2rem 3rem 6rem;
+    }
+    .filter-bar {
+      display: flex; gap: 0.5rem; flex-wrap: wrap;
+      margin-bottom: 3rem;
+    }
+    .filter-btn {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 0.55rem 1.2rem;
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      cursor: none;
+      transition: all 0.2s;
+    }
+    .filter-btn.active, .filter-btn:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1px;
+      background: var(--border);
+    }
+    .product-card {
+      background: var(--card);
+      position: relative;
+      cursor: none;
+      transition: background 0.2s;
+      overflow: hidden;
+    }
+    .product-card:hover { background: #1b1b1b; }
+    .product-img-wrap {
+      aspect-ratio: 1;
+      background: var(--surface);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 5rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .product-img-wrap::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(circle at 50% 50%, rgba(255,60,0,0.06) 0%, transparent 70%);
+      opacity: 0; transition: opacity 0.3s;
+    }
+    .product-card:hover .product-img-wrap::before { opacity: 1; }
+    .badge {
+      position: absolute; top: 12px; left: 12px;
+      font-family: var(--font-mono);
+      font-size: 0.58rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 0.3rem 0.7rem;
+    }
+    .badge-new { background: var(--accent); color: #fff; }
+    .badge-sale { background: var(--accent2); color: #000; }
+    .badge-hot { background: #ff6b00; color: #fff; }
+    .wishlist-btn {
+      position: absolute; top: 12px; right: 12px;
+      width: 36px; height: 36px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid var(--border);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem;
+      cursor: none;
+      transition: background 0.2s, border-color 0.2s;
+      opacity: 0;
+      transition: opacity 0.2s, background 0.2s;
+    }
+    .product-card:hover .wishlist-btn { opacity: 1; }
+    .wishlist-btn:hover { background: rgba(255,60,0,0.15); border-color: var(--accent); }
+    .product-info { padding: 1.4rem; }
+    .product-category {
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.4rem;
+    }
+    .product-name {
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      font-weight: 500;
+      margin-bottom: 0.8rem;
+      line-height: 1.4;
+    }
+    .product-footer {
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .product-price {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      letter-spacing: 1px;
+    }
+    .product-price .old {
+      font-size: 0.9rem;
+      color: var(--muted);
+      text-decoration: line-through;
+      font-family: var(--font-body);
+      display: block;
+    }
+    .add-cart-btn {
+      width: 40px; height: 40px;
+      background: var(--accent);
+      border: none;
+      color: #fff;
+      font-size: 1.2rem;
+      display: flex; align-items: center; justify-content: center;
+      cursor: none;
+      transition: background 0.2s, transform 0.1s;
+    }
+    .add-cart-btn:hover { background: #d43000; transform: scale(1.08); }
+
+    /* ─── BANNER ─────────────────────────────────────────────────── */
+    #banner {
+      margin: 0 3rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      overflow: hidden;
+      position: relative;
+    }
+    .banner-content {
+      padding: 5rem 3.5rem;
+      position: relative; z-index: 2;
+    }
+    .banner-tag {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--accent2);
+      margin-bottom: 1.2rem;
+    }
+    .banner-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.8rem, 5vw, 5rem);
+      line-height: 0.95;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+    }
+    .banner-title span { color: var(--accent); }
+    .banner-desc { color: var(--muted); line-height: 1.7; margin-bottom: 2rem; max-width: 380px; }
+    .banner-visual {
+      display: flex; align-items: center; justify-content: center;
+      font-size: 10rem;
+      background: linear-gradient(135deg, #161616 0%, #0e0e0e 100%);
+      position: relative;
+    }
+    .banner-visual::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(circle at 50% 50%, rgba(255,183,0,0.07) 0%, transparent 70%);
+    }
+
+    /* ─── BRANDS ─────────────────────────────────────────────────── */
+    #brands {
+      padding: 5rem 3rem;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      margin-top: 6rem;
+    }
+    .brand-list {
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap;
+      gap: 2rem;
+    }
+    .brand-item {
+      font-family: var(--font-display);
+      font-size: 1.8rem;
+      letter-spacing: 3px;
+      color: var(--muted);
+      transition: color 0.2s;
+      cursor: none;
+    }
+    .brand-item:hover { color: var(--text); }
+
+    /* ─── TESTIMONIALS ───────────────────────────────────────────── */
+    #testimonials {
+      padding: 6rem 3rem;
+    }
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: var(--border);
+      margin-top: 3rem;
+    }
+    .review-card {
+      background: var(--card);
+      padding: 2.5rem;
+    }
+    .stars { color: var(--accent2); font-size: 0.85rem; margin-bottom: 1.2rem; letter-spacing: 2px; }
+    .review-text {
+      font-size: 0.95rem;
+      line-height: 1.8;
+      color: #ccc;
+      margin-bottom: 1.8rem;
+      font-style: italic;
+    }
+    .reviewer {
+      display: flex; align-items: center; gap: 1rem;
+    }
+    .reviewer-avatar {
+      width: 42px; height: 42px;
+      border-radius: 50%;
+      background: var(--surface);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.3rem;
+      border: 1px solid var(--border);
+    }
+    .reviewer-name {
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+    .reviewer-loc {
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      letter-spacing: 2px;
+      color: var(--muted);
+      margin-top: 0.2rem;
+    }
+
+    /* ─── NEWSLETTER ─────────────────────────────────────────────── */
+    #newsletter {
+      margin: 0 3rem 6rem;
+      background: var(--accent);
+      padding: 4rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 3rem;
+    }
+    .nl-title {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 4vw, 3.5rem);
+      line-height: 1;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+    .nl-form { display: flex; gap: 0; }
+    .nl-input {
+      flex: 1;
+      background: rgba(0,0,0,0.2);
+      border: 1px solid rgba(255,255,255,0.3);
+      border-right: none;
+      padding: 1rem 1.4rem;
+      color: #fff;
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      outline: none;
+    }
+    .nl-input::placeholder { color: rgba(255,255,255,0.5); }
+    .nl-btn {
+      background: #000;
+      color: #fff;
+      border: none;
+      padding: 1rem 2rem;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      cursor: none;
+      transition: background 0.2s;
+    }
+    .nl-btn:hover { background: #222; }
+
+    /* ─── FOOTER ─────────────────────────────────────────────────── */
+    footer {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 4rem 3rem 2rem;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 3rem;
+      margin-bottom: 3rem;
+    }
+    .footer-brand-name {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      letter-spacing: 3px;
+      margin-bottom: 1rem;
+    }
+    .footer-brand-name span { color: var(--accent); }
+    .footer-desc { color: var(--muted); font-size: 0.9rem; line-height: 1.7; max-width: 280px; margin-bottom: 1.8rem; }
+    .social-links { display: flex; gap: 0.8rem; }
+    .social-link {
+      width: 38px; height: 38px;
+      border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem;
+      color: var(--muted);
+      text-decoration: none;
+      transition: border-color 0.2s, color 0.2s;
+      cursor: none;
+    }
+    .social-link:hover { border-color: var(--accent); color: var(--accent); }
+    .footer-col-title {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1.4rem;
+    }
+    .footer-links { list-style: none; display: flex; flex-direction: column; gap: 0.7rem; }
+    .footer-links a {
+      color: var(--muted); text-decoration: none;
+      font-size: 0.9rem;
+      transition: color 0.2s;
+      cursor: none;
+    }
+    .footer-links a:hover { color: var(--text); }
+    .footer-bottom {
+      border-top: 1px solid var(--border);
+      padding-top: 2rem;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .footer-bottom p {
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
+      letter-spacing: 2px;
+      color: var(--muted);
+    }
+    .payment-icons { display: flex; gap: 0.5rem; }
+    .pay-icon {
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 0.3rem 0.6rem;
+      font-family: var(--font-mono);
+      font-size: 0.55rem;
+      letter-spacing: 1px;
+      color: var(--muted);
+    }
+
+    /* ─── CART SIDEBAR ───────────────────────────────────────────── */
+    .cart-overlay {
+      position: fixed; inset: 0;
+      background: rgba(0,0,0,0.6);
+      z-index: 800;
+      opacity: 0; pointer-events: none;
+      transition: opacity 0.3s;
+    }
+    .cart-overlay.open { opacity: 1; pointer-events: all; }
+    .cart-sidebar {
+      position: fixed; top: 0; right: 0; bottom: 0;
+      width: 420px;
+      background: var(--surface);
+      border-left: 1px solid var(--border);
+      z-index: 900;
+      transform: translateX(100%);
+      transition: transform 0.35s cubic-bezier(.25,.46,.45,.94);
+      display: flex; flex-direction: column;
+    }
+    .cart-sidebar.open { transform: translateX(0); }
+    .cart-header {
+      padding: 2rem;
+      border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .cart-header h2 {
+      font-family: var(--font-display);
+      font-size: 1.6rem;
+      letter-spacing: 2px;
+    }
+    .close-cart {
+      background: none; border: none;
+      color: var(--muted); font-size: 1.5rem;
+      cursor: none; transition: color 0.2s;
+    }
+    .close-cart:hover { color: var(--text); }
+    .cart-items { flex: 1; overflow-y: auto; padding: 1.5rem 2rem; }
+    .cart-item {
+      display: flex; gap: 1.2rem; align-items: center;
+      padding: 1.2rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .cart-item-icon { font-size: 2.5rem; width: 60px; text-align: center; }
+    .cart-item-info { flex: 1; }
+    .cart-item-name { font-size: 0.9rem; font-weight: 500; margin-bottom: 0.3rem; }
+    .cart-item-price { font-family: var(--font-display); font-size: 1.1rem; color: var(--accent); }
+    .cart-item-remove {
+      background: none; border: none;
+      color: var(--muted); cursor: none;
+      font-size: 1.1rem; transition: color 0.2s;
+    }
+    .cart-item-remove:hover { color: var(--accent); }
+    .cart-empty {
+      text-align: center; padding: 3rem;
+      color: var(--muted); font-family: var(--font-mono);
+      font-size: 0.75rem; letter-spacing: 2px;
+    }
+    .cart-footer {
+      padding: 2rem;
+      border-top: 1px solid var(--border);
+    }
+    .cart-total {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 1.5rem;
+    }
+    .cart-total span:first-child {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .cart-total span:last-child {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      color: var(--accent);
+    }
+    .checkout-btn {
+      width: 100%;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 1.2rem;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      cursor: none;
+      transition: background 0.2s;
+    }
+    .checkout-btn:hover { background: #d43000; }
+
+    /* ─── Toast ─────────────────────────────────────────────────── */
+    .toast {
+      position: fixed; bottom: 2rem; left: 50%; transform: translateX(-50%) translateY(80px);
+      background: var(--text);
+      color: var(--bg);
+      padding: 0.9rem 2rem;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      z-index: 1200;
+      transition: transform 0.35s cubic-bezier(.25,.46,.45,.94);
+    }
+    .toast.show { transform: translateX(-50%) translateY(0); }
+
+    /* ─── Scroll indicator ───────────────────────────────────────── */
+    .scroll-line {
+      position: fixed; top: 0; left: 0;
+      height: 2px;
+      background: var(--accent);
+      z-index: 600;
+      transition: width 0.1s;
+    }
+
+    /* ─── ANIMATIONS ─────────────────────────────────────────────── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50%       { transform: translateY(-12px); }
+    }
+    @keyframes ticker {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+    .reveal {
+      opacity: 0; transform: translateY(40px);
+      transition: opacity 0.7s cubic-bezier(.25,.46,.45,.94), transform 0.7s cubic-bezier(.25,.46,.45,.94);
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* ─── RESPONSIVE ─────────────────────────────────────────────── */
+    @media (max-width: 1024px) {
+      #hero { grid-template-columns: 1fr; padding: 8rem 2rem 4rem; }
+      .hero-visual { margin-top: 4rem; }
+      .cat-grid { grid-template-columns: repeat(2, 1fr); }
+      .footer-grid { grid-template-columns: 1fr 1fr; gap: 2rem; }
+      #banner { grid-template-columns: 1fr; }
+      .banner-visual { padding: 3rem; font-size: 7rem; }
+      .reviews-grid { grid-template-columns: 1fr 1fr; }
+      #newsletter { grid-template-columns: 1fr; gap: 1.5rem; }
+    }
+    @media (max-width: 768px) {
+      nav { padding: 1rem 1.5rem; }
+      nav.scrolled { padding: 0.7rem 1.5rem; }
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      #hero { padding: 6rem 1.5rem 3rem; }
+      #categories, #products, #testimonials { padding: 4rem 1.5rem; }
+      #banner, #newsletter { margin: 0 1.5rem; }
+      .cat-grid { grid-template-columns: repeat(2, 1fr); }
+      .reviews-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; }
+      #brands { padding: 3rem 1.5rem; }
+      footer { padding: 3rem 1.5rem 1.5rem; }
+      .acc-chip { display: none; }
+      .cart-sidebar { width: 100%; }
+    }
+    @media (max-width: 480px) {
+      .cat-grid { grid-template-columns: 1fr 1fr; }
+      #newsletter { padding: 2.5rem 1.5rem; }
+      .nl-form { flex-direction: column; }
+      .nl-btn { width: 100%; }
+    }
+
+    /* Mobile nav open */
+    .mobile-nav {
+      position: fixed; inset: 0;
+      background: var(--bg);
+      z-index: 700;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 2.5rem;
+      transform: translateY(-100%);
+      transition: transform 0.4s cubic-bezier(.25,.46,.45,.94);
+    }
+    .mobile-nav.open { transform: translateY(0); }
+    .mobile-nav a {
+      font-family: var(--font-display);
+      font-size: 3rem;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--text);
+      text-decoration: none;
+    }
+    .mobile-nav a:hover { color: var(--accent); }
+  </style>
+</head>
+<body>
+
+<!-- Custom cursor -->
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+
+<!-- Scroll progress -->
+<div class="scroll-line" id="scrollLine"></div>
+
+<!-- Mobile Nav -->
+<div class="mobile-nav" id="mobileNav">
+  <a href="#hero" onclick="closeMobileNav()">Home</a>
+  <a href="#categories" onclick="closeMobileNav()">Categories</a>
+  <a href="#products" onclick="closeMobileNav()">Products</a>
+  <a href="#testimonials" onclick="closeMobileNav()">Reviews</a>
+  <a href="#newsletter" onclick="closeMobileNav()">Contact</a>
+</div>
+
+<!-- NAV -->
+<nav id="mainNav">
+  <a class="nav-logo" href="#hero">MK <span>.</span> MOBILE</a>
+  <ul class="nav-links">
+    <li><a href="#hero">Home</a></li>
+    <li><a href="#categories">Categories</a></li>
+    <li><a href="#products">Products</a></li>
+    <li><a href="#testimonials">Reviews</a></li>
+    <li><a href="#newsletter">Contact</a></li>
+  </ul>
+  <button class="nav-cart" onclick="toggleCart()">
+    🛒 Cart <span class="cart-count" id="cartCount">0</span>
+  </button>
+  <button class="hamburger" id="hamburger" onclick="toggleMobileNav()">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">// New Collection 2025</p>
+    <h1 class="hero-title">
+      Premium
+      <em>Mobile</em>
+      Gear
+    </h1>
+    <p class="hero-sub">Elevate your device with the finest accessories. From ultra-slim cases to rapid chargers — crafted for those who demand the best.</p>
+    <div class="hero-actions">
+      <a class="btn-primary" href="#products">Shop Now →</a>
+      <a class="btn-outline" href="#categories">Browse Categories</a>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="phone-mockup">
+      <div class="phone-screen">
+        <span class="phone-screen-icon">📱</span>
+        <span class="phone-screen-label">MK MOBILE</span>
+      </div>
+      <div class="phone-accessories">
+        <div class="acc-chip chip1"><span class="dot"></span> AirPods Pro Case</div>
+        <div class="acc-chip chip2"><span class="dot"></span> Magsafe Charger</div>
+        <div class="acc-chip chip3"><span class="dot"></span> Tempered Glass</div>
+        <div class="acc-chip chip4"><span class="dot"></span> Power Bank</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker-wrap">
+  <div class="ticker-inner" id="ticker">
+    <span class="ticker-item">Free Shipping Over ₹999 <span class="ticker-sep">✦</span></span>
+    <span class="ticker-item">Premium Quality Guaranteed <span class="ticker-sep">✦</span></span>
+    <span class="ticker-item">New Cases Just Dropped <span class="ticker-sep">✦</span></span>
+    <span class="ticker-item">COD Available <span class="ticker-sep">✦</span></span>
+    <span class="ticker-item">Easy Returns &amp; Exchange <span class="ticker-sep">✦</span></span>
+    <span class="ticker-item">Trusted by 50,000+ Customers <span class="ticker-sep">✦</span></span>
+    <!-- duplicate for seamless loop -->
+    <span class="ticker-item">Free Shipping Over ₹999 <span class="ticker-sep">✦</span></span>
+    <span class="ticker-item">Premium Quality Guaranteed <span class="ticker-sep">✦</span></span>
+    <span class="ticker-item">New Cases Just Dropped <span class="ticker-sep">✦</span></span>
+    <span class="ticker-item">COD Available <span class="ticker-sep">✦</span></span>
+    <span class="ticker-item">Easy Returns &amp; Exchange <span class="ticker-sep">✦</span></span>
+    <span class="ticker-item">Trusted by 50,000+ Customers <span class="ticker-sep">✦</span></span>
+  </div>
+</div>
+
+<!-- CATEGORIES -->
+<section id="categories">
+  <div class="section-header reveal">
+    <div>
+      <p class="section-label">// Shop By</p>
+      <h2 class="section-title">Categories</h2>
+    </div>
+    <a href="#products" class="view-all">View All →</a>
+  </div>
+  <div class="cat-grid reveal">
+    <div class="cat-card" onclick="filterProducts('Cases')">
+      <span class="cat-icon">🛡️</span>
+      <p class="cat-name">Cases</p>
+      <p class="cat-count">48 Products</p>
+    </div>
+    <div class="cat-card" onclick="filterProducts('Chargers')">
+      <span class="cat-icon">⚡</span>
+      <p class="cat-name">Chargers</p>
+      <p class="cat-count">32 Products</p>
+    </div>
+    <div class="cat-card" onclick="filterProducts('Audio')">
+      <span class="cat-icon">🎧</span>
+      <p class="cat-name">Audio</p>
+      <p class="cat-count">27 Products</p>
+    </div>
+    <div class="cat-card" onclick="filterProducts('Protection')">
+      <span class="cat-icon">🔒</span>
+      <p class="cat-name">Protection</p>
+      <p class="cat-count">19 Products</p>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section id="products">
+  <div class="section-header reveal">
+    <div>
+      <p class="section-label">// Trending</p>
+      <h2 class="section-title">Top Products</h2>
+    </div>
+  </div>
+  <div class="filter-bar reveal" id="filterBar">
+    <button class="filter-btn active" onclick="filterProducts('All')">All</button>
+    <button class="filter-btn" onclick="filterProducts('Cases')">Cases</button>
+    <button class="filter-btn" onclick="filterProducts('Chargers')">Chargers</button>
+    <button class="filter-btn" onclick="filterProducts('Audio')">Audio</button>
+    <button class="filter-btn" onclick="filterProducts('Protection')">Protection</button>
+    <button class="filter-btn" onclick="filterProducts('Power')">Power Banks</button>
+  </div>
+  <div class="product-grid" id="productGrid"></div>
+</section>
+
+<!-- BANNER -->
+<section id="banner" class="reveal">
+  <div class="banner-content">
+    <p class="banner-tag">// Limited Offer</p>
+    <h2 class="banner-title">Level Up Your <span>Setup</span></h2>
+    <p class="banner-desc">Get the ultimate MagSafe bundle — wireless charger, magnetic case, and car mount. Save up to 40% on the complete bundle.</p>
+    <a class="btn-primary" href="#products">Grab the Bundle →</a>
+  </div>
+  <div class="banner-visual">🧲</div>
+</section>
+
+<!-- BRANDS -->
+<section id="brands">
+  <div style="text-align:center; margin-bottom:2.5rem;" class="reveal">
+    <p class="section-label" style="display:inline-block">// Compatible With</p>
+  </div>
+  <div class="brand-list reveal">
+    <span class="brand-item">APPLE</span>
+    <span class="brand-item">SAMSUNG</span>
+    <span class="brand-item">ONEPLUS</span>
+    <span class="brand-item">XIAOMI</span>
+    <span class="brand-item">REALME</span>
+    <span class="brand-item">OPPO</span>
+    <span class="brand-item">VIVO</span>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="section-header reveal">
+    <div>
+      <p class="section-label">// What People Say</p>
+      <h2 class="section-title">Reviews</h2>
+    </div>
+  </div>
+  <div class="reviews-grid reveal">
+    <div class="review-card">
+      <div class="stars">★★★★★</div>
+      <p class="review-text">"The case feels incredibly premium. Dropped my phone twice and not a scratch — worth every rupee."</p>
+      <div class="reviewer">
+        <div class="reviewer-avatar">👤</div>
+        <div>
+          <p class="reviewer-name">Arjun Mehta</p>
+          <p class="reviewer-loc">Mumbai, MH</p>
+        </div>
+      </div>
+    </div>
+    <div class="review-card">
+      <div class="stars">★★★★★</div>
+      <p class="review-text">"Fast delivery and the MagSafe charger works flawlessly. Honestly better than the original Apple one."</p>
+      <div class="reviewer">
+        <div class="reviewer-avatar">👤</div>
+        <div>
+          <p class="reviewer-name">Priya Sharma</p>
+          <p class="reviewer-loc">Bengaluru, KA</p>
+        </div>
+      </div>
+    </div>
+    <div class="review-card">
+      <div class="stars">★★★★☆</div>
+      <p class="review-text">"Great earbuds for the price. Sound quality is surprisingly good and the case design is super sleek."</p>
+      <div class="reviewer">
+        <div class="reviewer-avatar">👤</div>
+        <div>
+          <p class="reviewer-name">Rahul D.</p>
+          <p class="reviewer-loc">Delhi, DL</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section id="newsletter" class="reveal">
+  <div>
+    <p style="font-family:var(--font-mono);font-size:.68rem;letter-spacing:4px;text-transform:uppercase;color:rgba(255,255,255,0.7);margin-bottom:.8rem;">// Stay in the Loop</p>
+    <h2 class="nl-title">Get Early Access &amp; Deals</h2>
+  </div>
+  <div>
+    <p style="margin-bottom:1.5rem;color:rgba(255,255,255,0.75);font-size:.9rem;">Subscribe and get 10% off your first order. No spam — only good stuff.</p>
+    <div class="nl-form">
+      <input class="nl-input" type="email" id="nlEmail" placeholder="your@email.com" />
+      <button class="nl-btn" onclick="subscribe()">Subscribe</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <p class="footer-brand-name">MK <span>.</span> MOBILE</p>
+      <p class="footer-desc">Your one-stop shop for premium mobile accessories. Quality you can feel, prices you'll love.</p>
+      <div class="social-links">
+        <a class="social-link" href="#">📸</a>
+        <a class="social-link" href="#">🐦</a>
+        <a class="social-link" href="#">📘</a>
+        <a class="social-link" href="#">▶️</a>
+      </div>
+    </div>
+    <div>
+      <p class="footer-col-title">Shop</p>
+      <ul class="footer-links">
+        <li><a href="#">Phone Cases</a></li>
+        <li><a href="#">Chargers</a></li>
+        <li><a href="#">Earbuds</a></li>
+        <li><a href="#">Screen Guards</a></li>
+        <li><a href="#">Power Banks</a></li>
+        <li><a href="#">New Arrivals</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="footer-col-title">Support</p>
+      <ul class="footer-links">
+        <li><a href="#">Track Order</a></li>
+        <li><a href="#">Returns</a></li>
+        <li><a href="#">FAQs</a></li>
+        <li><a href="#">Warranty</a></li>
+        <li><a href="#">Contact Us</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="footer-col-title">Company</p>
+      <ul class="footer-links">
+        <li><a href="#">About MK</a></li>
+        <li><a href="#">Careers</a></li>
+        <li><a href="#">Press</a></li>
+        <li><a href="#">Blog</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Terms</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 MK Mobile Accessories. All rights reserved.</p>
+    <div class="payment-icons">
+      <span class="pay-icon">UPI</span>
+      <span class="pay-icon">VISA</span>
+      <span class="pay-icon">MC</span>
+      <span class="pay-icon">COD</span>
+    </div>
+  </div>
+</footer>
+
+<!-- CART SIDEBAR -->
+<div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+<div class="cart-sidebar" id="cartSidebar">
+  <div class="cart-header">
+    <h2>Your Cart</h2>
+    <button class="close-cart" onclick="toggleCart()">✕</button>
+  </div>
+  <div class="cart-items" id="cartItems">
+    <p class="cart-empty">Your cart is empty.</p>
+  </div>
+  <div class="cart-footer">
+    <div class="cart-total">
+      <span>Total</span>
+      <span id="cartTotal">₹0</span>
+    </div>
+    <button class="checkout-btn" onclick="checkout()">Proceed to Checkout →</button>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ─── DATA ─────────────────────────────────────────────────────────
+const products = [
+  { id:1, name:"OG Armour Slim Case", cat:"Cases", price:599, oldPrice:899, icon:"🛡️", badge:"new" },
+  { id:2, name:"Frosted Matte Case", cat:"Cases", price:449, oldPrice:null, icon:"🌫️", badge:null },
+  { id:3, name:"MagSafe Wireless Charger", cat:"Chargers", price:1299, oldPrice:1799, icon:"🔋", badge:"hot" },
+  { id:4, name:"65W GaN Charger", cat:"Chargers", price:999, oldPrice:1299, icon:"⚡", badge:"sale" },
+  { id:5, name:"ANC Earbuds Pro", cat:"Audio", price:1899, oldPrice:2499, icon:"🎧", badge:"hot" },
+  { id:6, name:"Neckband BT 5.3", cat:"Audio", price:799, oldPrice:null, icon:"🎵", badge:null },
+  { id:7, name:"Tempered Glass 2.5D", cat:"Protection", price:199, oldPrice:299, icon:"🪟", badge:"sale" },
+  { id:8, name:"Privacy Screen Guard", cat:"Protection", price:349, oldPrice:null, icon:"🔒", badge:"new" },
+  { id:9, name:"20000mAh Power Bank", cat:"Power", price:2199, oldPrice:2999, icon:"🔌", badge:"hot" },
+  { id:10, name:"Magnetic Car Mount", cat:"Cases", price:699, oldPrice:899, icon:"🧲", badge:null },
+  { id:11, name:"USB-C to Lightning Cable", cat:"Chargers", price:499, oldPrice:null, icon:"🔗", badge:"new" },
+  { id:12, name:"True Wireless Earbuds", cat:"Audio", price:1499, oldPrice:1999, icon:"🎶", badge:"sale" },
+];
+
+let cart = [];
+let activeFilter = "All";
+
+// ─── RENDER PRODUCTS ─────────────────────────────────────────────
+function renderProducts(filter) {
+  const grid = document.getElementById("productGrid");
+  const list = filter === "All" ? products : products.filter(p => p.cat === filter);
+  grid.innerHTML = list.map(p => `
+    <div class="product-card" data-id="${p.id}">
+      <div class="product-img-wrap">
+        ${p.badge ? `<span class="badge badge-${p.badge}">${p.badge}</span>` : ""}
+        <button class="wishlist-btn" onclick="addWishlist(${p.id})" title="Wishlist">♡</button>
+        ${p.icon}
+      </div>
+      <div class="product-info">
+        <p class="product-category">${p.cat}</p>
+        <p class="product-name">${p.name}</p>
+        <div class="product-footer">
+          <div class="product-price">
+            ${p.oldPrice ? `<span class="old">₹${p.oldPrice}</span>` : ""}
+            ₹${p.price}
+          </div>
+          <button class="add-cart-btn" onclick="addToCart(${p.id})">+</button>
+        </div>
+      </div>
+    </div>
+  `).join("");
+}
+
+// ─── FILTER ───────────────────────────────────────────────────────
+function filterProducts(cat) {
+  activeFilter = cat;
+  renderProducts(cat);
+  // update filter btns
+  document.querySelectorAll(".filter-btn").forEach(b => {
+    b.classList.toggle("active", b.textContent.trim().startsWith(cat) || (cat === "All" && b.textContent.trim() === "All"));
+  });
+  if (cat !== "All") {
+    document.getElementById("products").scrollIntoView({ behavior: "smooth" });
+  }
+}
+
+// ─── CART ─────────────────────────────────────────────────────────
+function addToCart(id) {
+  const prod = products.find(p => p.id === id);
+  const existing = cart.find(c => c.id === id);
+  if (existing) { existing.qty += 1; }
+  else { cart.push({ ...prod, qty: 1 }); }
+  updateCart();
+  showToast(`✦ ${prod.name} added to cart`);
+}
+
+function removeFromCart(id) {
+  cart = cart.filter(c => c.id !== id);
+  updateCart();
+}
+
+function updateCart() {
+  const count = cart.reduce((s, c) => s + c.qty, 0);
+  document.getElementById("cartCount").textContent = count;
+
+  const total = cart.reduce((s, c) => s + c.price * c.qty, 0);
+  document.getElementById("cartTotal").textContent = `₹${total.toLocaleString("en-IN")}`;
+
+  const itemsEl = document.getElementById("cartItems");
+  if (cart.length === 0) {
+    itemsEl.innerHTML = `<p class="cart-empty">Your cart is empty.</p>`;
+    return;
+  }
+  itemsEl.innerHTML = cart.map(c => `
+    <div class="cart-item">
+      <span class="cart-item-icon">${c.icon}</span>
+      <div class="cart-item-info">
+        <p class="cart-item-name">${c.name} ${c.qty > 1 ? `<em style="color:var(--muted);font-style:normal;">×${c.qty}</em>` : ""}</p>
+        <p class="cart-item-price">₹${(c.price * c.qty).toLocaleString("en-IN")}</p>
+      </div>
+      <button class="cart-item-remove" onclick="removeFromCart(${c.id})">✕</button>
+    </div>
+  `).join("");
+}
+
+function toggleCart() {
+  document.getElementById("cartSidebar").classList.toggle("open");
+  document.getElementById("cartOverlay").classList.toggle("open");
+}
+
+function checkout() {
+  if (cart.length === 0) { showToast("Your cart is empty!"); return; }
+  showToast("Redirecting to checkout...");
+  setTimeout(() => {
+    cart = [];
+    updateCart();
+    toggleCart();
+  }, 1500);
+}
+
+function addWishlist(id) {
+  const prod = products.find(p => p.id === id);
+  showToast(`♡ ${prod.name} saved to wishlist`);
+}
+
+// ─── TOAST ────────────────────────────────────────────────────────
+let toastTimer;
+function showToast(msg) {
+  const t = document.getElementById("toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove("show"), 2500);
+}
+
+// ─── NEWSLETTER ───────────────────────────────────────────────────
+function subscribe() {
+  const email = document.getElementById("nlEmail").value.trim();
+  if (!email || !email.includes("@")) { showToast("Please enter a valid email."); return; }
+  showToast(`✦ Subscribed! 10% off code sent to ${email}`);
+  document.getElementById("nlEmail").value = "";
+}
+
+// ─── NAV SCROLL ───────────────────────────────────────────────────
+window.addEventListener("scroll", () => {
+  const nav = document.getElementById("mainNav");
+  nav.classList.toggle("scrolled", window.scrollY > 60);
+
+  const prog = (window.scrollY / (document.body.scrollHeight - window.innerHeight)) * 100;
+  document.getElementById("scrollLine").style.width = prog + "%";
+});
+
+// ─── CURSOR ───────────────────────────────────────────────────────
+const cursor = document.getElementById("cursor");
+const ring = document.getElementById("cursor-ring");
+let mx = 0, my = 0, rx = 0, ry = 0;
+
+document.addEventListener("mousemove", e => {
+  mx = e.clientX; my = e.clientY;
+  cursor.style.left = mx + "px";
+  cursor.style.top  = my + "px";
+});
+
+function animateRing() {
+  rx += (mx - rx) * 0.12;
+  ry += (my - ry) * 0.12;
+  ring.style.left = rx + "px";
+  ring.style.top  = ry + "px";
+  requestAnimationFrame(animateRing);
+}
+animateRing();
+
+document.querySelectorAll("button,a,.cat-card,.product-card,.brand-item").forEach(el => {
+  el.addEventListener("mouseenter", () => {
+    cursor.style.width = "20px";
+    cursor.style.height = "20px";
+    ring.style.width = "56px";
+    ring.style.height = "56px";
+  });
+  el.addEventListener("mouseleave", () => {
+    cursor.style.width = "12px";
+    cursor.style.height = "12px";
+    ring.style.width = "36px";
+    ring.style.height = "36px";
+  });
+});
+
+// ─── REVEAL ON SCROLL ─────────────────────────────────────────────
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add("visible"); }
+  });
+}, { threshold: 0.12 });
+document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
+
+// ─── MOBILE NAV ───────────────────────────────────────────────────
+let mobileNavOpen = false;
+function toggleMobileNav() {
+  mobileNavOpen = !mobileNavOpen;
+  document.getElementById("mobileNav").classList.toggle("open", mobileNavOpen);
+  const spans = document.querySelectorAll(".hamburger span");
+  if (mobileNavOpen) {
+    spans[0].style.transform = "rotate(45deg) translate(5px,5px)";
+    spans[1].style.opacity = "0";
+    spans[2].style.transform = "rotate(-45deg) translate(5px,-5px)";
+  } else {
+    spans.forEach(s => { s.style.transform = ""; s.style.opacity = ""; });
+  }
+}
+function closeMobileNav() { if (mobileNavOpen) toggleMobileNav(); }
+
+// ─── INIT ─────────────────────────────────────────────────────────
+renderProducts("All");
+</script>
+</body>
+</html>
